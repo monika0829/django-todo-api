@@ -134,6 +134,46 @@ Vary: Accept
 }
 ]
 ```
+#### GET /api/tasks/10/
+```
+HTTP 200 OK
+Allow: GET, PUT, PATCH, DELETE, HEAD, OPTIONS
+Content-Type: application/json
+Vary: Accept
+
+{
+    "id": 10,
+    "title": "Test",
+    "description": "Test description",
+    "due_date": "2026-01-01",
+    "status": "pending",
+    "created_at": "2025-12-31T14:14:13.150904Z"
+}
+```
+### DELETE /api/tasks/5/
+```
+HTTP 204 No Content
+Allow: GET, PUT, PATCH, DELETE, HEAD, OPTIONS
+Content-Type: application/json
+Vary: Accept
+```
+### PUT /api/tasks/8/
+```
+HTTP 200 OK
+Allow: GET, PUT, PATCH, DELETE, HEAD, OPTIONS
+Content-Type: application/json
+Vary: Accept
+
+{
+    "id": 8,
+    "title": "To Order Food Online",
+    "description": "Order Cake from Zomato on Karan's Birthday",
+    "due_date": "2026-01-10",
+    "status": "pending",
+    "created_at": "2025-12-31T06:38:50.718026Z"
+}
+```
+
 - API View Implementation
 ```
   @api_view(['GET'])
