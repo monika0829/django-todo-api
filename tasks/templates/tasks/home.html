@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager | Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📋 Task Manager Dashboard</h1>
+
+<div class="dashboard">
+    <div class="card">
+        <h3>➕ Add Task</h3>
+        <p>Create a new task</p>
+        <a href="{% url 'add_task' %}">Add Task</a>
+    </div>
+
+    <div class="card">
+        <h3>📋 All Tasks</h3>
+        <p>View all tasks</p>
+        <a href="{% url 'task_list' %}">View Tasks</a>
+    </div>
+
+    <div class="card">
+        <h3>⏳ Pending Tasks</h3>
+        <p>Tasks not completed</p>
+        <a href="{% url 'task_list' %}?status=pending">Pending</a>
+    </div>
+
+    <div class="card">
+        <h3>✔ Completed Tasks</h3>
+        <p>Finished tasks</p>
+        <a href="{% url 'task_list' %}?status=completed">Completed</a>
+    </div>
+</div>
+
+</body>
+</html>

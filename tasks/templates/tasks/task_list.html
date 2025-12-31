@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .add-btn {
+            background: #007bff;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card {
+            background: white;
+            padding: 16px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin: 0 0 6px 0;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .pending {
+            background: #ffe5e5;
+            color: #d63031;
+        }
+
+        .completed {
+            background: #e5fff0;
+            color: #00b894;
+        }
+
+        .actions a {
+            margin-right: 12px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .actions a:hover {
+            text-decoration: underline;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <h1>📋 Task Manager</h1>
+    <a href="{% url 'add_task' %}">
+        <button class="add-btn">+ Add Task</button>
+    </a>
+</div>
+
+{% for task in tasks %}
+<div class="card">
+    <h3>{{ task.title }}</h3>
+
+    {% if task.description %}
+        <p>{{ task.description }}</p>
+    {% endif %}
+
+    <div class="meta">
+        📅 Due: {{ task.due_date }}
+    </div>
+
+    <span class="badge {{ task.status|lower }}">
+        {{ task.status }}
+    </span>
+
+    <div class="actions" style="margin-top:10px;">
+        <a href="{% url 'update_task' task.id %}">✏ Edit</a>
+        <a href="{% url 'delete_task' task.id %}">🗑 Delete</a>
+    </div>
+</div>
+
+{% empty %}
+<div class="empty">
+    <h3>No tasks yet</h3>
+    <p>Click <b>+ Add Task</b> to create your first task.</p>
+</div>
+{% endfor %}
+
+</body>
+</html>
