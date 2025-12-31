@@ -1,38 +1,30 @@
-Task Manager – Django Project
-
-A Task Management Web Application built using Django that allows users to create, update, delete, and manage tasks efficiently.
-The project includes API endpoints, web templates, admin panel, and database integration using SQLite.
-
-Features:------
----- Core Features----
-
+# Task Manager – Django Project
++ A Task Management Web Application built using Django that allows users to create, update, delete, and manage tasks efficiently.
++ The project includes API endpoints, web templates, admin panel, and database integration using SQLite.
+## Features:
+### Core Features
 - Add new tasks
 - Update existing tasks
 - Delete tasks
 - View task list
-
 - Filter tasks by status:
-  Pending
-  Completed
-
+  - Pending
+  - Completed
 - Home dashboard with navigation buttons
-
----- Admin Features----
-
+### Admin Features
 - Django Admin panel
 - View and manage all tasks
 - Filter tasks by status
 - Search tasks by title
-
----- Technical Features----
-
+### Technical Features
 - SQLite database
 - Django ORM
 - HTML templates with Django template engine
 - REST-ready architecture
 - Clean project structure
 
-----Project Structure----
+### Project Structure
+```
 todo_project/
 │
 ├── todo_project/
@@ -56,43 +48,42 @@ todo_project/
 ├── db.sqlite3
 ├── manage.py
 └── README.md
-
----- Database ----
-
+```
+### Database
 - Database Used: SQLite
 - Database File: db.sqlite3
 - Table: tasks_task
+### TASK MODEL FIELDS
 
----- TASK MODEL FIELDS ----
-
+```
 Field | Type  
  title | CharField  
  description | TextField  
  due_date | DateField  
  status | CharField (pending/completed)
 created_at | DateTimeField
-
-----API Setup & Usage (Django REST Framework)------
+```
+### API Setup & Usage (Django REST Framework)
 
 - Install Dependencies
-  --> pip install djangorestframework
+  ```pip install djangorestframework```
 - Add to settings.py
-  --> INSTALLED_APPS = [
+  ```INSTALLED_APPS = [
   ...
   'rest_framework',
   'tasks',
   ]
-
----- API ENDPOINTS ----
-
+### API ENDPOINTS
 Method | Endpoint | Description  
- GET | `/tasks/` | Get all tasks  
- GET | `/tasks/?status=pending` | Get pending tasks  
- GET | `/tasks/?status=completed` | Get completed tasks
-POST | `/tasks/add/` | Create new task  
- POST | `/tasks/update/<id>/` | Update task  
- POST | `/tasks/delete/<id>/` | Delete task  
-----> GET /api/tasks/
+- GET | `/tasks/` | Get all tasks  
+- GET | `/tasks/?status=pending` | Get pending tasks  
+- GET | `/tasks/?status=completed` | Get completed tasks
+- POST | `/tasks/add/` | Create new task  
+- POST | `/tasks/update/<id>/` | Update task  
+- POST | `/tasks/delete/<id>/` | Delete task  
+
+#### GET /api/tasks/
+```
 HTTP 200 OK
 Allow: OPTIONS, GET
 Content-Type: application/json
@@ -142,87 +133,93 @@ Vary: Accept
 "status": "Pending"
 }
 ]
-
+```
 - API View Implementation
+```
   @api_view(['GET'])
   def task_list_api(request):
   tasks = Task.objects.all().values(
   'id', 'title', 'description', 'due_date', 'status'
   )
   return Response(tasks)
+```
 - API URL Configuration
+```
   path('api/tasks/', task_list_api, name='api_tasks')
-
----- How to Test API----
+```
+### How to Test API
 
 1. Start server
-   python manage.py runserver
+   `python manage.py runserver`
 2. Open browser
-   http://127.0.0.1:8000/api/tasks/
+   `http://127.0.0.1:8000/api/tasks/`
 
------------- API Documentation ------------------
+## API Documentation
+### Swagger UI:
 
-Swagger UI:
-http://127.0.0.1:8000/swagger/
+- http://127.0.0.1:8000/swagger/
 
-Steps to view data:
+**Steps to view data:**
 
 1. Create task using POST /tasks/
 2. Use GET /tasks/ to view JSON response
 3. Login & authorize if authentication is enabled
 
----- Web Pages ----
+#### Web Pages
 
-Page | URL  
- Home Dashboard | `/`  
- Add Task | `/tasks/add/`  
- List Tasks | `/tasks/`  
- Update Task | `/tasks/update/<id>/`
-Admin Panel | `/admin/`
+- Page | URL  
+- Home Dashboard | `/`  
+- Add Task | `/tasks/add/`  
+- List Tasks | `/tasks/`  
+- Update Task | `/tasks/update/<id>/`
+- Admin Panel | `/admin/`
 
----- Admin Login ----
+#### Admin Login
 
-1. Create superuser: python manage.py createsuperuser
-2. Login AT: http://127.0.0.1:8000/admin/
+1. Create superuser: `python manage.py createsuperuser`
+2. Login at: http://127.0.0.1:8000/admin/
 3. Manage tasks using admin dashboard
 
----- Testing ----
+#### Testing
 
-Framework: pytest / Django TestCase
-API endpoint tests included
-CRUD operation tests ready
++ Framework: pytest / Django TestCase
++ API endpoint tests included
++ CRUD operation tests ready
 
----- Run tests ----
+#### Run tests 
 
-pytest or python manage.py test
+`pytest or python manage.py test`
 
----- Setup Instructions ------
+#### Setup Instructions
 
 1. Clone Repository
+```
    git clone <repository-url>
    cd todo_project
-
-2. Create Virtual Environment
+```
+3. Create Virtual Environment
+```
    python -m venv venv
    venv\Scripts\activate
+```
+5. Install Dependencies
+   `pip install django`
 
-3. Install Dependencies
-   pip install django
+6. Run Migrations
+   `python manage.py migrate`
 
-4. Run Migrations
-   python manage.py migrate
+7. Start Server
+   `python manage.py runserver`
 
-5. Start Server
-   python manage.py runserver
-
--------------Technologies Used------------
+#### Technologies Used
+```
 Django
 Django REST Framework
 SQLite
 HTML / CSS
 Pytest (for API testing)
-
---------------Future Enhancements-----------------
+```
+#### Future Enhancements
 
 1. Django REST Framework APIs
 2. AJAX-based status toggle
@@ -231,7 +228,8 @@ Pytest (for API testing)
 5. Role-based permissions
 6. Frontend with React / Angular
 
---------Author---------
-
+#### Author
+```
 Monika Maurya
 Python | Django | REST APIs
+```
